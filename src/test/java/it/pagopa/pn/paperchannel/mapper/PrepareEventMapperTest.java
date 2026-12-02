@@ -71,6 +71,8 @@ class PrepareEventMapperTest {
         Assertions.assertNotNull(response);
         Assertions.assertEquals(2, response.getReplacedF24AttachmentUrls().size());
         Assertions.assertEquals(ReceiverAddressSourceTypeEnum.ANPR, response.getReceiverAddressSourceType());
+        Assertions.assertEquals(response.getReceiverAddress(), response.getFinalReceiverAddress());
+        Assertions.assertEquals(response.getReceiverAddressSourceType(), response.getFinalReceiverAddressSourceType());
     }
 
 

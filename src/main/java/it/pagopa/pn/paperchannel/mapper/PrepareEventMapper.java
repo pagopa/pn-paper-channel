@@ -46,6 +46,7 @@ public class PrepareEventMapper {
         entityEvent.setStatusCode(status);
         if (address != null){
             entityEvent.setReceiverAddress(AddressMapper.toPojo(address));
+            entityEvent.setFinalReceiverAddress(AddressMapper.toPojo(address));
         }
         entityEvent.setStatusDetail(deliveryRequest.getStatusCode());
         entityEvent.setProductType(deliveryRequest.getProductType());
@@ -57,6 +58,8 @@ public class PrepareEventMapper {
             enrichWithCategorizedAttachmentResults(deliveryRequest, entityEvent);
 
             entityEvent.setReceiverAddressSourceType(deliveryRequest.getReceiverAddressSourceType() != null ?
+                    ReceiverAddressSourceTypeEnum.valueOf(deliveryRequest.getReceiverAddressSourceType()) : null);
+            entityEvent.setFinalReceiverAddressSourceType(deliveryRequest.getReceiverAddressSourceType() != null ?
                     ReceiverAddressSourceTypeEnum.valueOf(deliveryRequest.getReceiverAddressSourceType()) : null);
         }
         return entityEvent;
