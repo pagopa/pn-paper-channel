@@ -115,6 +115,8 @@ components:
               - __D02__ Indirizzo coincidente con quello del primo tentativo
         receiverAddress:
           $ref: '#/components/schemas/AnalogAddress'
+        finalReceiverAddress:
+          $ref: '#/components/schemas/AnalogAddress'
         productType:
           type: string
           description: Il productType effettivo che da usare per l'invio
@@ -127,6 +129,10 @@ components:
         categorizedAttachments:
           $ref: '#/components/schemas/CategorizedAttachmentsResult'
         receiverAddressSourceType:
+          $ref: '#/components/schemas/ReceiverAddressSourceTypeEnum'
+          description: >-
+            Indica la fonte da cui è stato recuperato l'indirizzo del destinatario.
+        finalReceiverAddressSourceType:
           $ref: '#/components/schemas/ReceiverAddressSourceTypeEnum'
           description: >-
             Indica la fonte da cui è stato recuperato l'indirizzo del destinatario.
